@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package transactions.v1;
+
+message GetTotalsByAccountsRequest {
+  repeated string account_ids = 1;
+}
+
+message GetTotalsByAccountsResponse {
+  map<string, int64> totals = 1;
+}
+
+
+service TransactionService {
+  rpc GetTotalsByAccounts(GetTotalsByAccountsRequest) returns (GetTotalsByAccountsResponse);
+}

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  cassandra:
+    image: cassandra:5
+    container_name: cassandra
+    restart: always
+    environment:
+      - MAX_HEAP_SIZE=256M
+      - HEAP_NEWSIZE=64M
+      - CASSANDRA_CLUSTER_NAME=TestCluster
+      - CASSANDRA_DC=DC1
+      - CASSANDRA_RACK=RAC1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+    ports:
+      - "9042:9042"  # CQL
+      - "9160:9160"  # Thrift (optional, mostly legacy)
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
+volumes:
+  cassandra_data:
+
